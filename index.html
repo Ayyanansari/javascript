@@ -1,20 +1,153 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Java Script</title>  
+    <title>Complete JavaScript Course | Learn JS from Beginner to Advanced</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    
-    <div id="p"></div>
-<button id="btn"> hello </button>
+    <!-- Mobile Menu Overlay -->
+    <div class="overlay" id="overlay"></div>
 
-<script>
-    let x ="print";
-    console.log("x value " + x )
-</script>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">JS</span>
+                <span class="logo-text">LearnJS</span>
+            </div>
+            <button class="close-sidebar" id="closeSidebar" aria-label="Close sidebar">&times;</button>
+        </div>
 
+        <div class="progress-overview">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="globalProgress"></div>
+            </div>
+            <span class="progress-text" id="globalProgressText">0% Complete</span>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+            <!-- Populated by JavaScript -->
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="top-bar-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="sun-icon">&#9728;</span>
+                    <span class="moon-icon">&#9790;</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area" id="contentArea">
+            <!-- Homepage (default view) -->
+            <section class="hero-section" id="heroSection">
+                <div class="hero-bg-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+                <div class="hero-content">
+                    <div class="hero-badge">Free &bull; Comprehensive &bull; Beginner Friendly</div>
+                    <h1 class="hero-title">Complete JavaScript Course</h1>
+                    <p class="hero-description">
+                        Master JavaScript from scratch to advanced level. Learn with interactive examples,
+                        hands-on exercises, quizzes, and real mini-projects. No prior experience needed.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat"><span class="stat-number">17+</span><span class="stat-label">Lessons</span></div>
+                        <div class="stat"><span class="stat-number">50+</span><span class="stat-label">Examples</span></div>
+                        <div class="stat"><span class="stat-number">3</span><span class="stat-label">Quizzes</span></div>
+                        <div class="stat"><span class="stat-number">2</span><span class="stat-label">Projects</span></div>
+                    </div>
+                    <button class="cta-button" id="startLearning">
+                        Start Learning
+                        <span class="cta-arrow">&rarr;</span>
+                    </button>
+                </div>
+
+                <!-- Course Cards Overview -->
+                <div class="course-overview">
+                    <h2 class="section-title">Course Roadmap</h2>
+                    <div class="level-cards">
+                        <div class="level-card beginner-card" data-level="beginner">
+                            <div class="level-icon">&#127793;</div>
+                            <h3>Beginner</h3>
+                            <p>Variables, data types, operators, loops, functions &mdash; build your foundation.</p>
+                            <span class="lesson-count">7 Lessons</span>
+                        </div>
+                        <div class="level-card intermediate-card" data-level="intermediate">
+                            <div class="level-icon">&#127775;</div>
+                            <h3>Intermediate</h3>
+                            <p>Arrays, DOM manipulation, events, ES6 features, error handling.</p>
+                            <span class="lesson-count">5 Lessons</span>
+                        </div>
+                        <div class="level-card advanced-card" data-level="advanced">
+                            <div class="level-icon">&#128640;</div>
+                            <h3>Advanced</h3>
+                            <p>Async/Await, APIs, closures, OOP, modules &mdash; become a pro.</p>
+                            <span class="lesson-count">5 Lessons</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lesson View (hidden by default) -->
+            <section class="lesson-view" id="lessonView" style="display:none;">
+                <div class="lesson-header">
+                    <button class="back-btn" id="backBtn">&larr; Back</button>
+                    <div class="lesson-meta">
+                        <span class="lesson-level-badge" id="lessonLevelBadge"></span>
+                        <span class="lesson-number" id="lessonNumber"></span>
+                    </div>
+                </div>
+                <h1 class="lesson-title" id="lessonTitle"></h1>
+                <div class="lesson-body" id="lessonBody">
+                    <!-- Lesson content injected here -->
+                </div>
+                <div class="lesson-footer">
+                    <button class="mark-complete-btn" id="markCompleteBtn">Mark as Complete &#10003;</button>
+                    <div class="lesson-nav-btns">
+                        <button class="nav-btn prev-btn" id="prevLesson">&larr; Previous</button>
+                        <button class="nav-btn next-btn" id="nextLesson">Next &rarr;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz View (hidden by default) -->
+            <section class="quiz-view" id="quizView" style="display:none;">
+                <div class="lesson-header">
+                    <button class="back-btn" id="quizBackBtn">&larr; Back to Course</button>
+                </div>
+                <h1 class="lesson-title" id="quizTitle"></h1>
+                <div class="quiz-body" id="quizBody"></div>
+                <div class="quiz-results" id="quizResults" style="display:none;"></div>
+            </section>
+
+            <!-- Mini Project View (hidden by default) -->
+            <section class="project-view" id="projectView" style="display:none;">
+                <div class="lesson-header">
+                    <button class="back-btn" id="projectBackBtn">&larr; Back to Course</button>
+                </div>
+                <h1 class="lesson-title" id="projectTitle"></h1>
+                <div class="project-body" id="projectBody"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="lessons.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
